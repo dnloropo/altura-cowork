@@ -1,0 +1,1035 @@
+/* ============================================= */
+/* ARCHIVO DE ESTILOS — Altura Cowork            */
+/* Autor: Claude para Daniel (Riwi Bootcamp)     */
+/* ============================================= */
+
+/* ============================================= */
+/* 1. VARIABLES CSS (Design Tokens)              */
+/* Definimos TODOS los colores y valores en un   */
+/* solo lugar. Si quieres cambiar un color,       */
+/* solo lo cambias aquí y se actualiza en TODA    */
+/* la página automáticamente.                     */
+/* ============================================= */
+:root {
+    /* --- Colores --- */
+    --color-bg: #0F1720;         /* Fondo general oscuro */
+    --color-surface: #1A2535;    /* Fondo de tarjetas */
+    --color-footer: #131D2A;     /* Fondo del footer */
+    --color-accent: #FFB347;     /* Naranja/ámbar para botones, íconos, resaltados */
+    --color-text: #FFFFFF;       /* Texto principal (blanco) */
+    --color-muted: #94A3B8;      /* Texto secundario (gris claro) */
+    --color-on-accent: #0F1720;  /* Texto que va SOBRE el fondo ámbar */
+    --color-error: #FF6B6B;      /* Rojo para errores de validación */
+
+    /* --- Bordes redondeados --- */
+    --radius-pill: 999px;        /* Totalmente redondo (botones, inputs) */
+    --radius-card: 20px;         /* Bordes de tarjetas */
+
+    /* --- Fuente --- */
+    --font-family: 'Poppins', sans-serif;
+
+    /* --- Espaciado del header para scroll-margin --- */
+    --header-height: 70px;
+}
+
+/* ============================================= */
+/* 2. RESET Y ESTILOS BASE                       */
+/* Eliminamos márgenes y paddings por defecto     */
+/* del navegador para tener control total.        */
+/* ============================================= */
+
+/* box-sizing: border-box hace que padding y border */
+/* se incluyan DENTRO del ancho declarado, no afuera */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* scroll-behavior: smooth activa el desplazamiento */
+/* suave cuando se hace clic en un enlace ancla (#) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos base del body */
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.6;           /* Interlineado cómodo para leer */
+    -webkit-font-smoothing: antialiased; /* Suaviza las fuentes en Mac/iOS */
+}
+
+/* Todas las imágenes se adaptan a su contenedor */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;             /* Elimina el espacio extra debajo de las imágenes */
+    border-radius: var(--radius-card);
+}
+
+/* Listas sin viñetas por defecto */
+ul {
+    list-style: none;
+}
+
+/* Enlaces sin subrayado por defecto */
+a {
+    text-decoration: none;
+    color: inherit;             /* Hereda el color del padre */
+}
+
+/* ============================================= */
+/* 3. UTILIDADES (clases reutilizables)          */
+/* ============================================= */
+
+/* Contenedor centrado con ancho máximo */
+.container {
+    width: 90%;                 /* 90% del ancho de la pantalla */
+    max-width: 1200px;          /* Nunca más de 1200px */
+    margin: 0 auto;             /* Centrado horizontal */
+}
+
+/* Texto en color gris/secundario */
+.text-muted {
+    color: var(--color-muted);
+}
+
+/* Texto en color acento (naranja/ámbar) */
+.text-accent {
+    color: var(--color-accent);
+}
+
+/* ============================================= */
+/* VISUALLY-HIDDEN: Oculta visualmente pero      */
+/* sigue siendo leído por lectores de pantalla.   */
+/* Es DIFERENTE a display:none (que lo oculta     */
+/* también para lectores de pantalla).             */
+/* ============================================= */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Etiqueta/badge de sección (ej: "Nosotros", "Espacios") */
+.section-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+    background: rgba(255, 179, 71, 0.1); /* Fondo ámbar semitransparente */
+    padding: 0.4rem 1rem;
+    border-radius: var(--radius-pill);
+    margin-bottom: 1rem;
+}
+
+/* ============================================= */
+/* 4. BOTONES                                    */
+/* ============================================= */
+
+/* Botón principal: fondo ámbar, texto oscuro */
+.btn-primary {
+    display: inline-block;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+}
+
+/* Efecto hover: sube un poco y agrega sombra */
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(255, 179, 71, 0.3);
+}
+
+/* Botón secundario: borde ámbar, fondo transparente */
+.btn-outline {
+    display: inline-block;
+    background: transparent;
+    color: var(--color-accent);
+    font-family: var(--font-family);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.8rem 2rem;
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    text-align: center;
+}
+
+/* Al hacer hover: se llena de color */
+.btn-outline:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+/* ============================================= */
+/* 5. INPUTS DE FORMULARIO                       */
+/* ============================================= */
+
+/* Campo de texto/email */
+.form-input {
+    width: 100%;
+    padding: 0.8rem 1.5rem;
+    background: var(--color-surface);
+    border: 2px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* Al enfocar el campo: borde ámbar */
+.form-input:focus {
+    border-color: var(--color-accent);
+}
+
+/* Texto del placeholder en color gris */
+.form-input::placeholder {
+    color: var(--color-muted);
+}
+
+/* ============================================= */
+/* VALIDACIÓN CSS-ONLY                           */
+/* :user-invalid se activa DESPUÉS de que el     */
+/* usuario interactúa con el campo (no al cargar  */
+/* la página), mostrando el error solo cuando     */
+/* realmente escribió algo incorrecto.            */
+/* ============================================= */
+
+/* Borde rojo cuando el email es inválido */
+.form-input:user-invalid {
+    border-color: var(--color-error);
+}
+
+/* Fallback para navegadores que no soportan :user-invalid */
+/* :invalid:not(:placeholder-shown) = inválido Y el usuario ya escribió algo */
+.form-input:invalid:not(:placeholder-shown) {
+    border-color: var(--color-error);
+}
+
+/* Mensaje de error: oculto por defecto */
+.form-error {
+    display: none;
+    color: var(--color-error);
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+    padding-left: 1.5rem;
+}
+
+/* Muestra el error cuando el input es :user-invalid */
+.form-input:user-invalid ~ .form-error {
+    display: block;
+}
+
+/* Fallback */
+.form-input:invalid:not(:placeholder-shown) ~ .form-error {
+    display: block;
+}
+
+/* ============================================= */
+/* 6. HEADER Y NAVEGACIÓN                        */
+/* ============================================= */
+
+/* Header fijo arriba: siempre visible al hacer scroll */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;              /* Por encima de todo el contenido */
+    background: rgba(15, 23, 32, 0.9); /* Fondo semitransparente */
+    backdrop-filter: blur(10px); /* Efecto de desenfoque detrás (glassmorphism) */
+    -webkit-backdrop-filter: blur(10px); /* Para Safari */
+}
+
+/* Contenedor de la nav: logo a la izquierda, menú a la derecha */
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 0;
+}
+
+/* Logo */
+.nav-logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+/* "Cowork" en color acento y más pequeño */
+.nav-logo-accent {
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ============================================= */
+/* MENÚ MÓVIL con <details>/<summary>            */
+/* Este patrón NO necesita JavaScript.            */
+/* El navegador maneja abrir/cerrar el menú       */
+/* automáticamente con el elemento <details>.     */
+/* ============================================= */
+
+/* En móvil: el <details> es relativo para posicionar el menú */
+.mobile-menu {
+    position: relative;
+}
+
+/* El botón hamburguesa (summary) */
+.mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--color-text);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    list-style: none; /* Quita el triángulo que <summary> muestra por defecto */
+}
+
+/* Quita el triángulo en WebKit/Safari */
+.mobile-menu-btn::-webkit-details-marker {
+    display: none;
+}
+
+/* Lista de enlaces del menú en móvil */
+.mobile-menu .nav-links {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: 1rem;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Cada enlace del menú */
+.nav-links a {
+    display: block;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+/* Hover: fondo sutil y texto blanco */
+.nav-links a:hover {
+    background: rgba(255, 179, 71, 0.1);
+    color: var(--color-text);
+}
+
+/* ============================================= */
+/* scroll-margin-top: Cuando haces clic en un    */
+/* enlace ancla (#about), la sección se desplaza  */
+/* pero queda DEBAJO del header fijo. Esta regla  */
+/* agrega espacio arriba para que no se tape.     */
+/* ============================================= */
+section[id] {
+    scroll-margin-top: var(--header-height);
+}
+
+/* ============================================= */
+/* 7. HERO                                       */
+/* ============================================= */
+.hero {
+    padding: calc(var(--header-height) + 4rem) 0 5rem;
+    position: relative;
+    overflow: hidden;           /* Oculta las decoraciones que se salen */
+    min-height: 90vh;           /* Mínimo 90% del alto de la ventana */
+    display: flex;
+    align-items: center;
+}
+
+/* Contenido del hero centrado */
+.hero-content {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;                /* Por encima de la decoración */
+}
+
+/* Título principal del hero */
+/* clamp() = tipografía responsiva: */
+/* mínimo 2rem, ideal 5vw, máximo 3.5rem */
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+/* Texto descriptivo del hero */
+.hero-text {
+    color: var(--color-muted);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Formulario del hero */
+.hero-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+/* ============================================= */
+/* DECORACIÓN DEL HERO                           */
+/* Líneas diagonales + resplandor hechos con CSS  */
+/* SIN imágenes, usando gradientes.               */
+/* ============================================= */
+.hero-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;      /* No interfiere con clics */
+}
+
+/* Líneas diagonales con repeating-linear-gradient */
+/* Repite líneas delgadas semitransparentes en diagonal */
+.hero-decoration::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+        45deg,                                  /* Ángulo de 45 grados */
+        transparent,
+        transparent 40px,                       /* Espacio transparente de 40px */
+        rgba(255, 179, 71, 0.03) 40px,         /* Línea ámbar muy sutil */
+        rgba(255, 179, 71, 0.03) 41px          /* Solo 1px de grosor */
+    );
+}
+
+/* Resplandor circular con radial-gradient */
+/* Simula una luz difusa detrás del contenido */
+.hero-decoration::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(
+        circle,
+        rgba(255, 179, 71, 0.08) 0%,          /* Centro: ámbar sutil */
+        transparent 70%                         /* Se desvanece hacia afuera */
+    );
+    border-radius: 50%;
+}
+
+/* ============================================= */
+/* 8. ABOUT (Nosotros)                           */
+/* ============================================= */
+.about {
+    padding: 5rem 0;
+}
+
+/* Grid de 2 columnas para texto + imagen */
+.about-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+/* Título de la sección */
+.about-text h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+/* Enlace "Ver espacios →" */
+.about-link {
+    color: var(--color-accent);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: opacity 0.2s;
+}
+
+.about-link:hover {
+    opacity: 0.8;
+}
+
+/* ============================================= */
+/* 9. SPACES (Espacios)                          */
+/* ============================================= */
+.spaces {
+    padding: 5rem 0;
+}
+
+/* Grid de 2 columnas: info a la izquierda, tarjetas a la derecha */
+.spaces-grid {
+    display: grid;
+    gap: 3rem;
+    margin-top: 2rem;
+}
+
+.spaces-info h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.3;
+}
+
+/* Lista de tarjetas de espacios */
+.spaces-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+/* Tarjeta de espacio individual */
+.space-card {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    background: var(--color-surface);
+    padding: 1.5rem;
+    border-radius: var(--radius-card);
+    transition: transform 0.2s;
+}
+
+.space-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Ícono circular con fondo ámbar sutil */
+.space-icon {
+    flex-shrink: 0;            /* No se encoge si falta espacio */
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 179, 71, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+}
+
+.space-content h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.space-content p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* ============================================= */
+/* 10. FAQ (Preguntas frecuentes)                */
+/* ============================================= */
+.faq {
+    padding: 5rem 0;
+}
+
+/* Grid de 2 columnas: FAQ + Newsletter */
+.faq-grid {
+    display: grid;
+    gap: 3rem;
+}
+
+.faq-questions h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* ============================================= */
+/* DETAILS/SUMMARY: Acordeón CSS nativo          */
+/* El navegador maneja el abrir/cerrar.           */
+/* No se necesita JavaScript para nada.           */
+/* ============================================= */
+
+/* Cada pregunta del FAQ */
+.faq-item {
+    background: var(--color-surface);
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+    overflow: hidden;
+}
+
+/* El "summary" es el título clickeable */
+.faq-item summary {
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    list-style: none;          /* Quita el triángulo por defecto */
+    position: relative;
+    padding-right: 3rem;       /* Espacio para el ícono + */
+    transition: color 0.2s;
+}
+
+/* Quita el triángulo en WebKit */
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Ícono "+" a la derecha del summary */
+.faq-item summary::after {
+    content: '+';
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: var(--color-accent);
+    transition: transform 0.2s;
+}
+
+/* Cuando el details está abierto, el + se rota a × */
+.faq-item[open] summary::after {
+    transform: translateY(-50%) rotate(45deg);
+}
+
+/* Al hacer hover en summary, texto ámbar */
+.faq-item summary:hover {
+    color: var(--color-accent);
+}
+
+/* Contenido de la respuesta (dentro del details) */
+.faq-item p {
+    padding: 0 1.5rem 1.2rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* ============================================= */
+/* NEWSLETTER (Boletín)                          */
+/* ============================================= */
+.newsletter {
+    background: var(--color-surface);
+    padding: 2rem;
+    border-radius: var(--radius-card);
+}
+
+.newsletter h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+}
+
+.newsletter p {
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+}
+
+/* Formulario del boletín */
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+/* ============================================= */
+/* 11. TESTIMONIALS (Opiniones)                  */
+/* ============================================= */
+.testimonials {
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.testimonials h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+/* ============================================= */
+/* CARRUSEL CON SCROLL-SNAP                      */
+/* En móvil: se desliza horizontalmente.          */
+/* scroll-snap hace que las tarjetas se "peguen"  */
+/* al centro al soltar el dedo.                   */
+/* ============================================= */
+.testimonial-carousel {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;           /* Permite scroll horizontal */
+    scroll-snap-type: x mandatory; /* Las tarjetas se "pegan" al deslizar */
+    -webkit-overflow-scrolling: touch; /* Scroll suave en iOS */
+    padding: 1rem 0 2rem;
+    scrollbar-width: none;      /* Oculta scrollbar en Firefox */
+}
+
+/* Oculta scrollbar en Chrome/Safari */
+.testimonial-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+/* Tarjeta de testimonio */
+.testimonial-card {
+    flex: 0 0 85%;              /* Cada tarjeta ocupa 85% del ancho visible */
+    scroll-snap-align: center;  /* Se centra al deslizar */
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    text-align: left;
+}
+
+/* Autor del testimonio (avatar + nombre) */
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Avatar circular con iniciales */
+.avatar {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 179, 71, 0.15);
+    color: var(--color-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.testimonial-author strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.testimonial-author .text-muted {
+    font-size: 0.8rem;
+}
+
+/* Texto de la cita */
+.testimonial-card blockquote p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+/* ============================================= */
+/* INDICADORES DEL CARRUSEL (3 bolitas)          */
+/* Son enlaces <a> que llevan a cada tarjeta      */
+/* usando el ID del artículo como ancla.          */
+/* ============================================= */
+.carousel-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+/* Cada bolita */
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-muted);
+    opacity: 0.4;
+    transition: opacity 0.2s, background 0.2s;
+}
+
+/* Hover: se ilumina */
+.indicator:hover {
+    opacity: 1;
+    background: var(--color-accent);
+}
+
+/* ============================================= */
+/* 12. PRICING (Precios)                         */
+/* ============================================= */
+.pricing {
+    padding: 5rem 0;
+    text-align: center;
+}
+
+.pricing h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+}
+
+/* Grid de 3 tarjetas de precios */
+.pricing-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/* Tarjeta de precio individual */
+.pricing-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    padding: 2.5rem 2rem;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.pricing-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Tarjeta destacada (plan "Equipo") */
+.pricing-card--featured {
+    border-color: var(--color-accent);
+    position: relative;
+}
+
+.pricing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0;
+}
+
+.pricing-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.pricing-header h3 {
+    margin-bottom: 0;
+}
+
+/* Badge "Más elegido" */
+.pricing-badge {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.3rem 0.8rem;
+    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Precio grande */
+.pricing-amount {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin: 1rem 0 1.5rem;
+}
+
+/* "COP / mes" más pequeño */
+.pricing-period {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+    font-weight: 400;
+}
+
+/* Lista de beneficios */
+.pricing-features {
+    flex-grow: 1;              /* Empuja el botón hacia abajo */
+    margin-bottom: 2rem;
+}
+
+.pricing-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--color-muted);
+}
+
+/* Ícono check en color acento */
+.check-icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+}
+
+/* Botón dentro de la tarjeta ocupa todo el ancho */
+.pricing-card .btn-primary,
+.pricing-card .btn-outline {
+    width: 100%;
+    text-align: center;
+}
+
+/* ============================================= */
+/* 13. FOOTER                                    */
+/* ============================================= */
+.site-footer {
+    background: var(--color-footer);
+    padding: 2rem 0;
+    margin-top: 2rem;
+}
+
+/* Layout del footer: texto a la izquierda, enlaces a la derecha */
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+/* Texto de copyright */
+.footer-copy {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+}
+
+/* Enlaces del footer en fila */
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: var(--color-accent);
+}
+
+/* ============================================= */
+/* 14. RESPONSIVE — TABLET (768px)               */
+/* Mobile-first: las reglas de arriba son para    */
+/* móvil. Aquí AGREGAMOS estilos para pantallas   */
+/* más grandes usando min-width.                  */
+/* ============================================= */
+@media (min-width: 768px) {
+
+    /* About: 2 columnas iguales */
+    .about-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Spaces: 2 columnas */
+    .spaces-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    /* FAQ: 2 columnas */
+    .faq-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    /* Testimonios: cada tarjeta ocupa 45% */
+    .testimonial-card {
+        flex: 0 0 45%;
+    }
+
+    /* Precios: 3 columnas */
+    .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Footer en fila */
+    .footer-content {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
+
+/* ============================================= */
+/* 15. RESPONSIVE — ESCRITORIO (1024px)          */
+/* ============================================= */
+@media (min-width: 1024px) {
+
+    /* En escritorio: ocultamos el botón hamburguesa */
+    .mobile-menu-btn {
+        display: none;
+    }
+
+    /* Los enlaces del menú se muestran SIEMPRE en fila */
+    /* Sobreescribimos los estilos del menú desplegable */
+    .mobile-menu .nav-links {
+        position: static;         /* Ya no es absoluto */
+        background: none;
+        box-shadow: none;
+        padding: 0;
+        min-width: auto;
+        flex-direction: row;      /* En fila, no en columna */
+        gap: 0.3rem;
+        display: flex !important; /* Siempre visible */
+    }
+
+    /* Hero con formulario en fila (email + botón juntos) */
+    .hero-form {
+        flex-direction: row;
+        max-width: 500px;
+    }
+
+    .hero-form .form-input {
+        flex: 1;
+    }
+
+    .hero-form .btn-primary {
+        white-space: nowrap;     /* El texto del botón no se parte */
+    }
+
+    /* Testimonios: 3 tarjetas visibles, ocupan 1/3 cada una */
+    .testimonial-card {
+        flex: 0 0 calc(33.333% - 1rem);
+    }
+
+    /* Ocultar indicadores en escritorio (se ven las 3 tarjetas) */
+    .carousel-indicators {
+        display: none;
+    }
+}
