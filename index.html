@@ -1,73 +1,48 @@
 <!DOCTYPE html>
-<!-- Declaración del tipo de documento HTML5 -->
+<!-- Documento HTML5 en español -->
 <html lang="es">
-<!-- lang="es" indica que el contenido está en español (accesibilidad + SEO) -->
-
 <head>
-    <!-- ========================================= -->
-    <!-- METADATOS DEL DOCUMENTO                   -->
-    <!-- ========================================= -->
-
-    <!-- Codificación de caracteres UTF-8 para soportar tildes y ñ -->
+    <!-- Codificación UTF-8 para tildes y ñ -->
     <meta charset="UTF-8">
-
-    <!-- Viewport: hace que la página se adapte al ancho del dispositivo -->
-    <!-- initial-scale=1.0 evita zoom automático en móviles -->
+    <!-- Viewport: adapta al ancho del dispositivo -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- Descripción para SEO: aparece en resultados de Google -->
-    <meta name="description" content="Altura Cowork — Espacios de coworking en Medellín. Escritorios flexibles, oficinas privadas y salas de reunión para freelancers, startups y equipos remotos.">
-
-    <!-- Título que aparece en la pestaña del navegador -->
-    <title>Altura Cowork — Espacios de coworking en Medellín</title>
-
-    <!-- Google Fonts: cargamos la fuente Poppins con los pesos requeridos -->
-    <!-- 400=regular, 500=medium, 600=semibold, 700=bold -->
+    <!-- Título en la pestaña del navegador -->
+    <title>Altura Cowork</title>
+    <!-- Google Fonts: Poppins en pesos 400, 500, 600, 700 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Nuestro archivo CSS externo con todos los estilos -->
+    <!-- Hoja de estilos externa -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
-
 <body>
-    <!-- ========================================= -->
-    <!-- HEADER — Encabezado con navegación        -->
-    <!-- ========================================= -->
-    <!-- <header> es un landmark semántico: identifica el encabezado del sitio -->
+
+    <!-- ===== HEADER — Navegación fija ===== -->
+    <!-- <header> = landmark semántico del encabezado -->
     <header class="site-header" id="home">
-        <!-- <nav> es un landmark semántico para la navegación principal -->
-        <!-- aria-label describe el propósito de esta navegación para lectores de pantalla -->
+        <!-- <nav> = landmark de navegación; aria-label lo describe para lectores de pantalla -->
         <nav class="main-nav" aria-label="Navegación principal">
             <div class="nav-container">
-                <!-- Logo del sitio como enlace al inicio -->
-                <!-- "Altura" en grande y "Cowork" pequeño en color acento -->
+                <!-- Logo: "Altura" grande + "Cowork" en color acento -->
                 <a href="#home" class="nav-logo">
                     Altura <span class="nav-logo-accent">Cowork</span>
                 </a>
 
-                <!-- ============================================= -->
-                <!-- MENÚ MÓVIL: Patrón con <details>/<summary>    -->
-                <!-- Funciona SIN JavaScript — el navegador maneja -->
-                <!-- el abrir/cerrar del contenido automáticamente  -->
-                <!-- ============================================= -->
+                <!-- MENÚ MÓVIL: <details>/<summary> funciona SIN JavaScript -->
+                <!-- El navegador maneja abrir/cerrar automáticamente -->
                 <details class="mobile-menu">
-                    <!-- <summary> es el botón que el usuario toca para abrir/cerrar -->
+                    <!-- <summary> = botón que abre/cierra el menú -->
                     <summary class="mobile-menu-btn" aria-label="Abrir menú">
-                        <!-- Ícono de hamburguesa (3 líneas) hecho con SVG -->
-                        <!-- aria-hidden="true" porque es decorativo -->
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <!-- Ícono hamburguesa SVG; aria-hidden porque es decorativo -->
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <line x1="3" y1="6" x2="21" y2="6"></line>
                             <line x1="3" y1="12" x2="21" y2="12"></line>
                             <line x1="3" y1="18" x2="21" y2="18"></line>
                         </svg>
                         Menú
                     </summary>
-
-                    <!-- Lista de enlaces de navegación (dentro del details) -->
-                    <!-- En móvil: aparece al abrir el details -->
-                    <!-- En escritorio: siempre visible (CSS lo saca del details) -->
+                    <!-- Enlaces de navegación -->
+                    <!-- En móvil: aparece al abrir details / En desktop: siempre visible -->
                     <ul class="nav-links">
                         <li><a href="#home">Inicio</a></li>
                         <li><a href="#about">Nosotros</a></li>
@@ -81,133 +56,78 @@
         </nav>
     </header>
 
-    <!-- ========================================= -->
-    <!-- MAIN — Contenido principal del sitio      -->
-    <!-- ========================================= -->
-    <!-- <main> es un landmark: solo debe haber uno por página -->
+    <!-- ===== MAIN — Contenido principal (un solo <main> por página) ===== -->
     <main>
-        <!-- ===================================== -->
-        <!-- HERO — Sección principal de impacto   -->
-        <!-- ===================================== -->
+
+        <!-- ===== HERO — Sección de impacto ===== -->
         <section class="hero" aria-labelledby="hero-title">
             <div class="container">
-                <!-- Contenido del hero centrado -->
                 <div class="hero-content">
-                    <!-- h1: solo UNO en toda la página (jerarquía correcta) -->
-                    <!-- La primera parte en color acento, la segunda en blanco -->
+                    <!-- h1: solo UNO en toda la página; primera parte en acento -->
                     <h1 id="hero-title" class="hero-title">
                         <span class="text-accent">Espacios que impulsan</span>
                         tu forma de trabajar
                     </h1>
-
-                    <!-- Subtítulo descriptivo -->
                     <p class="hero-text">
                         Escritorios, oficinas y salas listas para que tu equipo se concentre,
                         se reúna y crezca sin preocuparse por nada más.
                     </p>
-
-                    <!-- Formulario de reserva -->
-                    <!-- action="#home" porque no hay backend real -->
+                    <!-- Formulario de reserva; action="#home" porque no hay backend -->
                     <form class="hero-form" action="#home">
                         <!-- Label oculto visualmente pero accesible para lectores de pantalla -->
                         <label for="hero-email" class="visually-hidden">Correo electrónico</label>
-
-                        <!-- Campo de email con validación HTML nativa -->
-                        <!-- required: obligatorio -->
-                        <!-- type="email": el navegador valida el formato -->
-                        <!-- autocomplete="email": el navegador sugiere emails guardados -->
-                        <!-- placeholder: texto de ejemplo dentro del campo -->
-                        <input
-                            type="email"
-                            id="hero-email"
-                            class="form-input"
-                            placeholder="tucorreo@ejemplo.com"
-                            required
-                            autocomplete="email"
-                        >
-
-                        <!-- Mensaje de error visible solo cuando el email es inválido -->
-                        <!-- Se muestra con CSS usando :user-invalid (sin JavaScript) -->
+                        <!-- type="email" + required = el navegador valida el formato -->
+                        <input type="email" id="hero-email" class="form-input" placeholder="tucorreo@ejemplo.com" required autocomplete="email">
+                        <!-- Error visible solo con CSS :user-invalid (sin JS) -->
                         <span class="form-error" aria-live="polite">Ingresa un correo válido</span>
-
-                        <!-- Botón de envío -->
                         <button type="submit" class="btn-primary">Reservar visita</button>
                     </form>
                 </div>
             </div>
-
-            <!-- Decoración del hero hecha solo con CSS -->
-            <!-- Las líneas diagonales y el resplandor se aplican con pseudoelementos -->
+            <!-- Decoración: líneas diagonales + resplandor hechos con CSS (pseudoelementos) -->
             <div class="hero-decoration" aria-hidden="true"></div>
         </section>
 
-        <!-- ===================================== -->
-        <!-- NOSOTROS (#about)                     -->
-        <!-- ===================================== -->
+        <!-- ===== NOSOTROS (#about) ===== -->
         <section class="about" id="about" aria-labelledby="about-title">
             <div class="container">
-                <!-- Etiqueta pequeña tipo badge -->
                 <span class="section-tag">Nosotros</span>
-
-                <!-- Layout de 2 columnas: texto a la izquierda, imagen a la derecha -->
+                <!-- Grid 2 columnas: texto + imagen -->
                 <div class="about-grid">
-                    <!-- Columna de texto -->
                     <div class="about-text">
-                        <!-- h2: segundo nivel de jerarquía (correcto después de h1) -->
+                        <!-- h2: segundo nivel jerárquico (correcto bajo h1) -->
                         <h2 id="about-title">Un lugar pensado para concentrarte y conectar</h2>
-
                         <p class="text-muted">
                             Tenemos tres sedes en El Poblado, Laureles y Envigado con internet
-                            de fibra, café de origen y comunidad. Llegas con tu portátil y
-                            nosotros nos encargamos del resto.
+                            de fibra, café de origen y comunidad.
                         </p>
-
-                        <!-- Enlace que lleva a la sección de espacios -->
                         <a href="#spaces" class="about-link">Ver espacios →</a>
                     </div>
-
-                    <!-- Columna de imagen -->
                     <div class="about-image">
-                        <!-- alt descriptivo: describe QUÉ muestra la imagen -->
-                        <!-- width y height evitan el "layout shift" al cargar -->
-                        <!-- loading="lazy": la imagen se carga solo cuando el usuario se acerca -->
-                        <img
-                            src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop"
-                            alt="Personas trabajando en un espacio de coworking con laptops"
-                            width="600"
-                            height="400"
-                            loading="lazy"
-                        >
+                        <!-- alt descriptivo; loading="lazy" carga solo al acercarse -->
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop"
+                             alt="Personas trabajando en un espacio de coworking" width="600" height="400" loading="lazy">
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ===================================== -->
-        <!-- ESPACIOS (#spaces)                    -->
-        <!-- ===================================== -->
+        <!-- ===== ESPACIOS (#spaces) ===== -->
         <section class="spaces" id="spaces" aria-labelledby="spaces-title">
             <div class="container">
                 <span class="section-tag">Espacios</span>
-
                 <div class="spaces-grid">
-                    <!-- Columna izquierda: título y descripción -->
                     <div class="spaces-info">
                         <h2 id="spaces-title">Planes para cada etapa de tu equipo</h2>
-                        <p class="text-muted">
-                            Freelancers, startups y equipos remotos ya trabajan con nosotros
-                            todos los días.
-                        </p>
+                        <p class="text-muted">Freelancers, startups y equipos remotos ya trabajan con nosotros.</p>
                     </div>
-
-                    <!-- Columna derecha: lista de 3 tarjetas de espacios -->
+                    <!-- 3 tarjetas de espacios -->
                     <div class="spaces-list">
-                        <!-- Tarjeta 1: Escritorio flexible -->
+                        <!-- Tarjeta 1: Escritorio -->
                         <div class="space-card">
-                            <!-- Ícono SVG decorativo (monitor/escritorio) -->
-                            <!-- aria-hidden="true" porque es puramente visual -->
+                            <!-- Ícono SVG decorativo; aria-hidden porque es visual -->
                             <div class="space-icon" aria-hidden="true">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <rect x="2" y="3" width="20" height="14" rx="2"></rect>
                                     <line x1="8" y1="21" x2="16" y2="21"></line>
                                     <line x1="12" y1="17" x2="12" y2="21"></line>
@@ -219,11 +139,10 @@
                                 <p class="text-muted">Elige cualquier puesto libre y trabaja el día que quieras.</p>
                             </div>
                         </div>
-
-                        <!-- Tarjeta 2: Oficina privada -->
+                        <!-- Tarjeta 2: Oficina -->
                         <div class="space-card">
                             <div class="space-icon" aria-hidden="true">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                                     <polyline points="9 22 9 12 15 12 15 22"></polyline>
                                 </svg>
@@ -233,11 +152,10 @@
                                 <p class="text-muted">Un espacio cerrado para tu equipo, con llave y mobiliario incluido.</p>
                             </div>
                         </div>
-
-                        <!-- Tarjeta 3: Salas de reunión -->
+                        <!-- Tarjeta 3: Salas -->
                         <div class="space-card">
                             <div class="space-icon" aria-hidden="true">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                                     <circle cx="9" cy="7" r="4"></circle>
                                     <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -254,60 +172,34 @@
             </div>
         </section>
 
-        <!-- ===================================== -->
-        <!-- PREGUNTAS FRECUENTES + BOLETÍN (#faq) -->
-        <!-- ===================================== -->
+        <!-- ===== FAQ + BOLETÍN (#faq) ===== -->
         <section class="faq" id="faq" aria-labelledby="faq-title">
             <div class="container">
-                <!-- Layout de 2 columnas: FAQ a la izquierda, boletín a la derecha -->
                 <div class="faq-grid">
-                    <!-- Columna izquierda: Preguntas frecuentes -->
+                    <!-- Columna izquierda: preguntas frecuentes -->
                     <div class="faq-questions">
                         <h2 id="faq-title">Preguntas frecuentes</h2>
-
-                        <!-- <details> + <summary>: acordeón nativo SIN JavaScript -->
-                        <!-- El navegador maneja el abrir/cerrar automáticamente -->
+                        <!-- <details>/<summary> = acordeón nativo SIN JavaScript -->
                         <details class="faq-item">
                             <summary>¿Puedo visitar antes de pagar?</summary>
-                            <p class="text-muted">
-                                Sí. Reserva una visita gratis y trabaja un día completo con nosotros.
-                            </p>
+                            <p class="text-muted">Sí. Reserva una visita gratis y trabaja un día completo con nosotros.</p>
                         </details>
-
                         <details class="faq-item">
                             <summary>¿Qué incluye la membresía?</summary>
-                            <p class="text-muted">
-                                Internet, café, impresión básica, lockers y acceso a eventos de la comunidad.
-                            </p>
+                            <p class="text-muted">Internet, café, impresión básica, lockers y acceso a eventos.</p>
                         </details>
-
                         <details class="faq-item">
                             <summary>¿Puedo cambiar de plan?</summary>
-                            <p class="text-muted">
-                                Claro. Puedes subir o bajar de plan cada mes sin penalidad.
-                            </p>
+                            <p class="text-muted">Claro. Puedes subir o bajar de plan cada mes sin penalidad.</p>
                         </details>
                     </div>
-
-                    <!-- Columna derecha: Formulario de suscripción al boletín -->
+                    <!-- Columna derecha: formulario de suscripción -->
                     <div class="newsletter">
                         <h3>¿Quieres conocer Altura?</h3>
-                        <p class="text-muted">
-                            Suscríbete a nuestro boletín y recibe eventos, promociones
-                            y novedades de la comunidad.
-                        </p>
-
-                        <!-- Formulario del boletín -->
+                        <p class="text-muted">Suscríbete y recibe eventos, promociones y novedades.</p>
                         <form class="newsletter-form" action="#faq">
                             <label for="newsletter-email" class="visually-hidden">Correo electrónico</label>
-                            <input
-                                type="email"
-                                id="newsletter-email"
-                                class="form-input"
-                                placeholder="tucorreo@ejemplo.com"
-                                required
-                                autocomplete="email"
-                            >
+                            <input type="email" id="newsletter-email" class="form-input" placeholder="tucorreo@ejemplo.com" required autocomplete="email">
                             <span class="form-error" aria-live="polite">Ingresa un correo válido</span>
                             <button type="submit" class="btn-primary">Suscribirme</button>
                         </form>
@@ -316,43 +208,30 @@
             </div>
         </section>
 
-        <!-- ===================================== -->
-        <!-- OPINIONES / TESTIMONIOS (#testimonials) -->
-        <!-- ===================================== -->
+        <!-- ===== TESTIMONIOS (#testimonials) ===== -->
         <section class="testimonials" id="testimonials" aria-labelledby="testimonials-title">
             <div class="container">
                 <span class="section-tag">Opiniones</span>
                 <h2 id="testimonials-title">Lo que dice nuestra comunidad</h2>
-
-                <!-- ============================================= -->
-                <!-- CARRUSEL SIN JAVASCRIPT                       -->
-                <!-- Funciona con overflow-x: auto + scroll-snap   -->
-                <!-- En móvil: se desliza horizontalmente           -->
-                <!-- En escritorio: las 3 tarjetas se ven juntas   -->
-                <!-- ============================================= -->
+                <!-- CARRUSEL con scroll-snap: se desliza en móvil, 3 columnas en desktop -->
                 <div class="testimonial-carousel">
-                    <!-- Testimonio 1 -->
                     <!-- <article> porque cada opinión es contenido independiente -->
+                    <!-- <figure> + <blockquote>: semánticamente correcto para citas -->
                     <article class="testimonial-card" id="testimonial-1">
-                        <!-- <figure> + <blockquote> + <figcaption>: -->
-                        <!-- semánticamente correcto para citas con atribución -->
                         <figure>
                             <div class="testimonial-author">
-                                <!-- Avatar con iniciales (sin imagen real) -->
+                                <!-- Avatar con iniciales -->
                                 <div class="avatar" aria-hidden="true">LM</div>
                                 <div>
                                     <strong>Laura Mejía</strong>
                                     <span class="text-muted">Diseñadora freelance</span>
                                 </div>
                             </div>
-                            <!-- <blockquote> es la etiqueta semántica para citas -->
                             <blockquote>
                                 <p>"Desde que trabajo en Altura soy el doble de productiva. Y el café es buenísimo."</p>
                             </blockquote>
                         </figure>
                     </article>
-
-                    <!-- Testimonio 2 -->
                     <article class="testimonial-card" id="testimonial-2">
                         <figure>
                             <div class="testimonial-author">
@@ -367,8 +246,6 @@
                             </blockquote>
                         </figure>
                     </article>
-
-                    <!-- Testimonio 3 -->
                     <article class="testimonial-card" id="testimonial-3">
                         <figure>
                             <div class="testimonial-author">
@@ -384,9 +261,7 @@
                         </figure>
                     </article>
                 </div>
-
-                <!-- Indicadores del carrusel (3 bolitas) -->
-                <!-- Son enlaces ancla que llevan a cada tarjeta con scroll suave -->
+                <!-- Indicadores (3 bolitas): enlaces ancla a cada tarjeta -->
                 <div class="carousel-indicators" aria-label="Indicadores de opinión">
                     <a href="#testimonial-1" class="indicator" aria-label="Opinión 1"></a>
                     <a href="#testimonial-2" class="indicator" aria-label="Opinión 2"></a>
@@ -395,108 +270,46 @@
             </div>
         </section>
 
-        <!-- ===================================== -->
-        <!-- PRECIOS — Plus (#pricing)             -->
-        <!-- ===================================== -->
+        <!-- ===== PRECIOS (#pricing) ===== -->
         <section class="pricing" id="pricing" aria-labelledby="pricing-title">
             <div class="container">
                 <span class="section-tag">Precios</span>
                 <h2 id="pricing-title">Elige el plan que se ajusta a ti</h2>
-
-                <!-- Grid de 3 tarjetas de precios -->
                 <div class="pricing-grid">
                     <!-- Plan 1: Flexible -->
                     <div class="pricing-card">
                         <h3>Flexible</h3>
-                        <!-- Precio con formato visual -->
-                        <p class="pricing-amount">
-                            $350.000 <span class="pricing-period">COP / mes</span>
-                        </p>
-                        <!-- Lista de beneficios con checks -->
+                        <p class="pricing-amount">$350.000 <span class="pricing-period">COP / mes</span></p>
+                        <!-- ✓ de texto en vez de SVG para reducir código -->
                         <ul class="pricing-features">
-                            <li>
-                                <!-- Ícono check SVG decorativo -->
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                10 días al mes
-                            </li>
-                            <li>
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                Internet y café incluidos
-                            </li>
-                            <li>
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                Acceso a las 3 sedes
-                            </li>
+                            <li>✓ 10 días al mes</li>
+                            <li>✓ Internet y café incluidos</li>
+                            <li>✓ Acceso a las 3 sedes</li>
                         </ul>
-                        <!-- Botón lleva a #faq como pide el documento -->
                         <a href="#faq" class="btn-outline">Quiero este plan</a>
                     </div>
-
-                    <!-- Plan 2: Equipo (DESTACADO) -->
-                    <!-- La clase "pricing-card--featured" aplica estilo diferente -->
+                    <!-- Plan 2: Equipo (DESTACADO con borde acento) -->
                     <div class="pricing-card pricing-card--featured">
                         <div class="pricing-header">
                             <h3>Equipo</h3>
-                            <!-- Badge "Más elegido" -->
                             <span class="pricing-badge">Más elegido</span>
                         </div>
-                        <p class="pricing-amount">
-                            $1.200.000 <span class="pricing-period">COP / mes</span>
-                        </p>
+                        <p class="pricing-amount">$1.200.000 <span class="pricing-period">COP / mes</span></p>
                         <ul class="pricing-features">
-                            <li>
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                Oficina privada para 4 personas
-                            </li>
-                            <li>
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                10 horas de sala de reunión
-                            </li>
-                            <li>
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                Dirección comercial
-                            </li>
+                            <li>✓ Oficina privada para 4 personas</li>
+                            <li>✓ 10 horas de sala de reunión</li>
+                            <li>✓ Dirección comercial</li>
                         </ul>
                         <a href="#faq" class="btn-primary">Quiero este plan</a>
                     </div>
-
                     <!-- Plan 3: Empresa -->
                     <div class="pricing-card">
                         <h3>Empresa</h3>
-                        <p class="pricing-amount">
-                            $2.500.000 <span class="pricing-period">COP / mes</span>
-                        </p>
+                        <p class="pricing-amount">$2.500.000 <span class="pricing-period">COP / mes</span></p>
                         <ul class="pricing-features">
-                            <li>
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                Piso privado para 10 personas
-                            </li>
-                            <li>
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                Salas de reunión ilimitadas
-                            </li>
-                            <li>
-                                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
-                                    <polyline points="20 6 9 17 4 12"></polyline>
-                                </svg>
-                                Soporte prioritario
-                            </li>
+                            <li>✓ Piso privado para 10 personas</li>
+                            <li>✓ Salas de reunión ilimitadas</li>
+                            <li>✓ Soporte prioritario</li>
                         </ul>
                         <a href="#faq" class="btn-outline">Quiero este plan</a>
                     </div>
@@ -505,22 +318,16 @@
         </section>
     </main>
 
-    <!-- ========================================= -->
-    <!-- FOOTER — Pie de página                    -->
-    <!-- ========================================= -->
-    <!-- <footer> es un landmark semántico para el pie de página -->
+    <!-- ===== FOOTER — Pie de página ===== -->
+    <!-- <footer> = landmark semántico del pie -->
     <footer class="site-footer">
         <div class="container footer-content">
-            <!-- Copyright -->
             <p class="footer-copy">&copy; 2026 Altura Cowork. Todos los derechos reservados.</p>
-
-            <!-- Enlaces del footer -->
             <nav aria-label="Navegación del pie de página">
                 <ul class="footer-links">
                     <li><a href="#about">Nosotros</a></li>
                     <li><a href="#spaces">Espacios</a></li>
                     <li><a href="#testimonials">Opiniones</a></li>
-                    <!-- "Volver arriba" lleva al inicio de la página -->
                     <li><a href="#home">Volver arriba ↑</a></li>
                 </ul>
             </nav>
